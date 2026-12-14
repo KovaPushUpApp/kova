@@ -185,6 +185,7 @@
     <string name="onglet_reglages">Réglages</string>
     <string name="onglet_stats">Stats</string>
     <string name="paywall_annuel_detail">soit 0,58 € par semaine</string>
+    <string name="paywall_annuel_economie">Économise %1$d %%</string>
     <string name="paywall_annuel_etiquette">3 jours gratuits</string>
     <string name="paywall_annuel_par_an">par an</string>
     <string name="paywall_annuel_par_semaine">soit %1$s par semaine</string>

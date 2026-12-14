@@ -69,6 +69,17 @@ struct EcranPaywall: View {
         return L.t("paywall.annuel.detail")
     }
 
+    /// "Économise 88 %" sur l'annuel, calculé avec les vrais prix de l'App Store.
+    /// Rien tant que les deux prix ne sont pas chargés.
+    private var badgeAnnuel: String? {
+        guard
+            let annuel = abonnements.annuel?.storeProduct.price,
+            let hebdo = abonnements.hebdomadaire?.storeProduct.price,
+            let pourcentage = Economie.pourcentage(annuel: annuel, hebdo: hebdo)
+        else { return nil }
+        return L.f("paywall.annuel.economie", pourcentage)
+    }
+
     private var avecEssai: Bool {
         formule == .annuel && abonnements.essaiDisponible
     }
@@ -117,7 +128,8 @@ struct EcranPaywall: View {
                     detail: detailAnnuel,
                     prix: prixAnnuel,
                     etiquette: L.t(abonnements.essaiDisponible ? "paywall.annuel.etiquette" : "paywall.annuel.par_an"),
-                    couleurEtiquette: Tokens.Couleurs.accent
+                    couleurEtiquette: Tokens.Couleurs.accent,
+                    badge: badgeAnnuel
                 )
                 carteFormule(
                     .hebdomadaire,
@@ -201,12 +213,23 @@ struct EcranPaywall: View {
         detail: String,
         prix: String,
         etiquette: String,
-        couleurEtiquette: Color
+        couleurEtiquette: Color,
+        badge: String? = nil
     ) -> some View {
         CarteOption(choisie: formule == valeur, action: { formule = valeur }) {
             HStack(spacing: Tokens.Espacements.e13) {
                 VStack(alignment: .leading, spacing: Tokens.Espacements.e3) {
-                    Text(verbatim: nom).corps(graisse: .demiGras)
+                    HStack(spacing: Tokens.Espacements.e8) {
+                        Text(verbatim: nom).corps(graisse: .demiGras)
+                        if let badge {
+                            Text(verbatim: badge)
+                                .legende(Tokens.Couleurs.texteSurAccent, graisse: .demiGras)
+                                .lineLimit(1)
+                                .padding(.horizontal, Tokens.Espacements.e8)
+                                .padding(.vertical, Tokens.Espacements.e3)
+                                .background(Capsule().fill(Tokens.Couleurs.accent))
+                        }
+                    }
                     Text(verbatim: detail).legende()
                 }
                 Spacer(minLength: Tokens.Espacements.e8)

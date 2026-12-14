@@ -46,6 +46,10 @@ class Achats(
     var prixHebdo by mutableStateOf<String?>(null)
         private set
 
+    /** Économie de l'annuel sur 52 semaines d'hebdo, en pour cent. Nulle tant que les prix manquent. */
+    var economie by mutableStateOf<Int?>(null)
+        private set
+
     /** Vrai si l'essai gratuit de l'annuel est encore proposé à ce compte. */
     var essaiDisponible by mutableStateOf(true)
         private set
@@ -102,6 +106,13 @@ class Achats(
             essaiDisponible = avecEssai != null
             prixAnnuel = offreAnnuelle?.let(::prixPlein)
             prixHebdo = offreHebdo?.let(::prixPlein)
+            val annuelMicros = offreAnnuelle?.pricingPhases?.pricingPhaseList?.lastOrNull()?.priceAmountMicros
+            val hebdoMicros = offreHebdo?.pricingPhases?.pricingPhaseList?.lastOrNull()?.priceAmountMicros
+            economie = if (annuelMicros != null && hebdoMicros != null) {
+                Economie.pourcentage(annuelMicros, hebdoMicros)
+            } else {
+                null
+            }
         }
     }
 

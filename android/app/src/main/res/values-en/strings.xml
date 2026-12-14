@@ -185,6 +185,7 @@
     <string name="onglet_reglages">Settings</string>
     <string name="onglet_stats">Stats</string>
     <string name="paywall_annuel_detail">that\'s €0.58 a week</string>
+    <string name="paywall_annuel_economie">Save %1$d%%</string>
     <string name="paywall_annuel_etiquette">3 days free</string>
     <string name="paywall_annuel_par_an">per year</string>
     <string name="paywall_annuel_par_semaine">that\'s %1$s a week</string>

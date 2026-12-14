@@ -398,3 +398,5 @@
 "verrou.app.serie" = "de série";
 "verrou.app.urgences" = "urgences cette semaine";
 "verrou.app.stock_legende" = "en stock";
+
+"paywall.annuel.economie" = "Économise %lld %%";

@@ -421,6 +421,8 @@ fun EcranPaywall(
                 prixAnnuel,
                 t(if (etat.achats.essaiDisponible) R.string.paywall_annuel_etiquette else R.string.paywall_annuel_par_an),
                 accent = true,
+                // "Économise 88 %", avec les vrais prix de Google Play. Rien tant qu'ils ne sont pas arrivés.
+                badge = etat.achats.economie?.let { f(R.string.paywall_annuel_economie, it) },
             )
             CarteFormule(
                 !annuel, { annuel = false }, t(R.string.formule_hebdomadaire), t(R.string.paywall_hebdo_detail),
@@ -453,10 +455,25 @@ private fun EtapeEssai(jour: String, texte: String) {
 @Composable
 private fun CarteFormule(
     choisie: Boolean, action: () -> Unit, nom: String, detail: String, prix: String, etiquette: String, accent: Boolean,
+    badge: String? = null,
 ) {
     CarteOption(choisie, action, margeVerticale = Tokens.Espacements.e13.dp) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Tokens.Espacements.e3.dp)) {
-            Corps(nom, graisse = Graisse.DEMI_GRAS)
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(Tokens.Espacements.e8.dp),
+            ) {
+                Corps(nom, graisse = Graisse.DEMI_GRAS)
+                if (badge != null) {
+                    Legende(
+                        badge,
+                        Modifier.background(Tokens.Couleurs.accent, RoundedCornerShape(percent = 50))
+                            .padding(horizontal = Tokens.Espacements.e8.dp, vertical = Tokens.Espacements.e3.dp),
+                        couleur = Tokens.Couleurs.texteSurAccent,
+                        graisse = Graisse.DEMI_GRAS,
+                    )
+                }
+            }
             Legende(detail)
         }
         Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(Tokens.Espacements.e3.dp)) {

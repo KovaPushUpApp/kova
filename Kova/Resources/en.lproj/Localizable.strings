@@ -398,3 +398,5 @@
 "verrou.app.serie" = "streak";
 "verrou.app.urgences" = "emergency unlocks this week";
 "verrou.app.stock_legende" = "saved";
+
+"paywall.annuel.economie" = "Save %lld%%";
